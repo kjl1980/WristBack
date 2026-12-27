@@ -76,7 +76,9 @@ public final class WristService extends AccessibilityService
         else registerReceiver(screen, filter);
         displays.registerDisplayListener(this, null);
         options.prefs.registerOnSharedPreferenceChangeListener(this);
-        registered = true;
+        registered = true;try {
+    startForegroundService(new Intent(this, KeepAliveService.class));
+} catch (Throwable ignored) {}
         current = this;
         refresh(true);
     }
@@ -86,14 +88,14 @@ public final class WristService extends AccessibilityService
         String next = owner == null ? null : owner.toString();
         boolean changed = !java.util.Objects.equals(next, foreground);
         foreground = next;
-        refresh(changed);
+        refresh(false);
     }
     private Policy.Gate allowed() {
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         boolean on = power.isInteractive() && display != null && display.getState() == Display.STATE_ON;
         boolean paused = options.paused();
         return Policy.gate(ownWindow ? getPackageName() : foreground, getPackageName(), on,
-                keyguard.isDeviceLocked(), paused, options.excluded());
+                false, paused, options.excluded());
     }
     private void cancelCheck() {
         main.removeCallbacks(checkFront);
@@ -124,12 +126,12 @@ public final class WristService extends AccessibilityService
         if (next != gate) {
             Log.i(TAG, "state=" + next);
             journal.state("GATE,"+next.name());
-        }
+        }Log.i(TAG, "refresh gate=" + gate + " reset=" + reset);
         turnGuard.onGate(next, reset);
         gate = next;
         if (gate != Policy.Gate.READY) {
             input.stop();
-        } else if (reset || !input.active()) {
+        } else if (!input.active()) {
             input.start(options.level(), options.sign(), options.profile());
             Log.i(TAG, "listening gyro=" + input.hasGyro + " accel=" + input.hasAccel);
         }
