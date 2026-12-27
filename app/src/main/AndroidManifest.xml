@@ -3,6 +3,9 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <!-- Only during a possible wrist turn while already interactive. -->
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- Optional, user-enabled, only for foreground detection on Android 15. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
     <!-- Per-session loopback sockets for optional on-watch wireless pairing. -->
@@ -34,6 +37,12 @@
                 <action android:name="android.accessibilityservice.AccessibilityService"/>
             </intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/wrist_service"/>
+        </service>
+        <service
+    android:name=".KeepAliveService"
+    android:exported="true"
+    android:foregroundServiceType="specialUse">
+    <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="wrist gesture background monitor" />
         </service>
     </application>
 </manifest>
