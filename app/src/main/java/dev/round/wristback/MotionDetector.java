@@ -30,8 +30,8 @@ final class MotionDetector {
 
     MotionDetector(int level, int sign, Profile profile) {
         this.profile = profile;
-        turnAngle = Math.toRadians(level == 0 ? 46 : level == 2 ? 23 : 32);
-        shakePeak = level == 0 ? 9.8 : level == 2 ? 4.2 : 6.4;
+        turnAngle = Math.toRadians(level == 0 ? 36 : level == 2 ? 18 : 24);
+        shakePeak = level == 0 ? 7.5 : level == 2 ? 3.5 : 5.0;
         learnedSign = Integer.signum(sign);
     }
 
